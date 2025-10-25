@@ -1,0 +1,114 @@
+@use "../abstracts/variables" as vars;
+
+.main-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  height: calc(var(--framer-viewport-height, 100vh) * 1);
+  background-color: vars.$secondary-color;
+  color: vars.$button-color;
+
+  padding: 0 2vw;
+
+  &__logo {
+    display: flex;
+    margin-left: auto;
+    width: 7rem;
+    max-width: 28vw;
+  }
+
+  &__title {
+    font-size: clamp(2rem, 6vw, 5rem);
+    width: min(90%, 1100px);
+    font-weight: bold;
+    line-height: 1.05;
+  }
+
+  &__secondContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+$bp-lg: 1200px;
+$bp-md: 992px;
+$bp-sm: 768px;
+$bp-xs: 520px;
+
+@media (max-width: $bp-lg) {
+  .main-footer {
+    padding: 0 3vw;
+    &__logo {
+      width: 6rem;
+    }
+  }
+}
+
+@media (max-width: $bp-md) {
+  .main-footer {
+    height: auto;
+    min-height: 70vh;
+
+    &__container {
+      gap: 2rem;
+    }
+
+    &__secondContainer {
+      gap: 1rem;
+    }
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .main-footer {
+    padding: 0 5vw 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+
+    &__logo {
+      margin-left: 0;
+      width: 5.5rem;
+      order: -1;
+    }
+
+    &__title {
+      font-size: clamp(1.8rem, 7vw, 3rem);
+      width: 100%;
+      text-align: center;
+    }
+
+    &__secondContainer {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: $bp-xs) {
+  .main-footer {
+    padding: 0 6vw 2rem;
+
+    &__logo {
+      width: 5rem;
+    }
+
+    &__title {
+      font-size: clamp(1.6rem, 8vw, 2.4rem);
+    }
+
+    &__secondContainer {
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+  }
+}

@@ -1,0 +1,57 @@
+@use "../abstracts/variables" as vars;
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  width: 100%;
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1100px;
+    background-color: vars.$secondary-color;
+    border-radius: 0 30% 30% 0;
+
+
+    @media (max-width: 768px) {
+      align-items: center;
+      width: 90%;
+      margin: 0 auto;
+      gap: 2rem;
+    }
+  }
+
+  &__left {
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: vars.$secondary-color;
+
+    @media (max-width: 768px) {
+      width: 90%;
+    }
+
+    @media (max-width: 480px) {
+      padding: 1rem;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 600px;
+    }
+  }
+
+  &__right {
+    flex: 1;
+    display: flex;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 400px;
+  }
+}

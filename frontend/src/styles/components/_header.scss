@@ -1,0 +1,112 @@
+@use "../abstracts/variables" as vars;
+
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2vw;
+
+  &__logo {
+    width: clamp(5rem, 12vw, 7rem);
+    display: block;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+
+    a,
+    .main-header__signin {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.2s ease;
+      &:hover {
+        color: vars.$button-color;
+      }
+    }
+  }
+
+  &__logout {
+    background-color: vars.$button-color;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(253, 3, 24, 0.4);
+      color: #fff;
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+$bp-md: 768px;
+$bp-sm: 580px;
+$bp-xs: 480px;
+
+@media (max-width: $bp-md) {
+  .main-header {
+    padding: 0.75rem 4vw;
+
+    &__container {
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .main-header {
+    flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+
+    &__logo {
+      width: 6rem;
+      order: 1;
+    }
+
+    &__container {
+      order: 2;
+      width: 100%;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+  }
+}
+
+@media (max-width: $bp-xs) {
+  .main-header {
+    padding: 0.5rem 5vw;
+
+    &__logo {
+      width: 5rem;
+    }
+
+    &__container {
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    &__logout {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+  }
+}

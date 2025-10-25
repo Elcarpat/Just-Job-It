@@ -1,0 +1,275 @@
+@use "../abstracts/variables" as vars;
+
+.admin-page {
+  display: grid;
+  gap: 2rem;
+  background: vars.$background-color;
+  min-height: 100vh;
+  padding: 2rem;
+  color: #333;
+}
+
+.admin-section {
+  background: vars.$primary-color;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    min-width: 250px;
+    background: #fff;
+  }
+
+  button {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-weight: 500;
+
+    &.btn--primary {
+      background: vars.$button-color;
+      color: white;
+    }
+
+    &.btn--danger {
+      background: vars.$button-color;
+      color: white;
+      &:hover {
+        background: darken(vars.$button-color, 8%);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  table-layout: auto;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    background: lighten(vars.$button-color, 40%);
+    color: vars.$button-color;
+    font-weight: 600;
+  }
+
+  tr:hover td {
+    background: rgba(vars.$secondary-color, 0.05);
+  }
+
+  .table__empty {
+    text-align: center;
+    padding: 1.25rem;
+    color: rgba(0, 0, 0, 0.5);
+  }
+
+  .table__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+/* MODAL */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 640px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: vars.$button-color;
+    }
+
+    button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: vars.$button-color;
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+
+    label {
+      display: grid;
+      gap: 0.25rem;
+
+      input,
+      textarea,
+      select {
+        padding: 0.5rem 0.6rem;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 6px;
+        font: inherit;
+        background: #fff;
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+$bp-md: 992px;
+$bp-sm: 768px;
+$bp-xs: 520px;
+
+@media (max-width: $bp-md) {
+  .admin-page {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .admin-section {
+    padding: 1.25rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: $bp-sm) {
+  .admin-page {
+    padding: 1rem;
+  }
+
+  .admin-section {
+    padding: 1rem;
+  }
+
+  .admin-section__header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table {
+    font-size: 0.9rem;
+
+    th,
+    td {
+      padding: 0.5rem 0.6rem;
+      white-space: normal;
+      word-break: break-word;
+    }
+  }
+}
+
+@media (max-width: $bp-xs) {
+  .table {
+    border: none;
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: block;
+      margin-bottom: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      padding: 0.75rem;
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border: none;
+      font-size: 0.9rem;
+
+      &::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: vars.$secondary-color;
+        margin-right: 0.75rem;
+        flex-shrink: 0;
+      }
+    }
+
+    .table__actions {
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+  }
+}

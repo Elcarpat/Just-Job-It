@@ -1,0 +1,48 @@
+@use '../abstracts/variables' as vars;
+
+.home-page {
+
+  @media (max-width: 768px) {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+.companies-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.no-companies {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: vars.$secondary-color;
+  margin: 1.5rem 0 1rem;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.5rem;
+  }
+}
+
+.loading {
+  font-size: 1.5rem;
+  color: vars.$secondary-color;
+  text-align: center;
+  margin: 2rem 0;
+
+  @media (max-width: 480px) {
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+  }
+}

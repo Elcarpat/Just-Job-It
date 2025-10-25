@@ -1,0 +1,12 @@
+@use "../abstracts/variables" as vars;
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: vars.$background-color;
+  font-family: vars.$font-family;
+}
+
+main {
+  min-height: calc(100vh - 130px)
+}
